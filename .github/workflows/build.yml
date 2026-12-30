@@ -14,7 +14,27 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Unzip project files
-        run: unzip -o FoundRename-Android.zip -x ".github/*"
+        run: |
+          unzip -o FoundRename-Android.zip -x ".github/*"
+          cat << 'EOF' > settings.gradle.kts
+          pluginManagement {
+              repositories {
+                  google()
+                  mavenCentral()
+                  gradlePluginPortal()
+              }
+          }
+          dependencyResolutionManagement {
+              repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+              repositories {
+                  google()
+                  mavenCentral()
+                  maven { url = uri("https://jitpack.io") }
+              }
+          }
+          rootProject.name = "FoundRename"
+          include(":app")
+          EOF
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
